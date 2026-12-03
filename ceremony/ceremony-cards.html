@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Ceremony Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a host's cue cards, warm and theatrical, built to be read aloud under pub lighting.
+   IDEA: a dealer's shoe of oversized playing cards on green felt; swipe to deal the next one.
+   PICTURE: the current card itself, big, with the script set large and the host notes on a separate slip.
+   COLOUR and TYPE: felt green ground, ivory cards, gold accent, red for the reveal; Bungee (the app's lettering) + Inter.
+   LAYOUT: one card per screen, horizontal snap scroller, a slim bar of dots and Prev/Next below. */
+:root{color-scheme:dark;--felt:#0d3b2c;--felt2:#0a2e22;--card:#fbf6e9;--ink:#1d1a14;--soft:#6b6252;--gold:#d9a93a;--red:#b3261e;--note:#ffe7a8;--noteink:#4a3500}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#145440 0%,var(--felt) 45%,var(--felt2) 100%);color:var(--card);font:17px/1.55 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,14px) 6px}
+header h1{font:400 clamp(15px,2.6vw,20px)/1.1 Bungee,system-ui;margin:0;color:var(--gold);letter-spacing:.5px}
+.count{font-weight:600;font-size:14px;color:#cfe3d8;white-space:nowrap}
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.deck::-webkit-scrollbar{display:none}
+.slot{flex:0 0 100%;scroll-snap-align:center;padding:8px max(4vw,12px) 12px;display:flex;justify-content:center;overflow:hidden}
+.card{width:100%;max-width:760px;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 2px 0 #fff inset,0 18px 40px rgba(0,0,0,.45);overflow-y:auto;padding:22px clamp(18px,4vw,36px) 28px;position:relative}
+.card::before{content:attr(data-suit);position:absolute;top:14px;right:18px;font:28px/1 Georgia,serif;color:var(--red);opacity:.85}
+.kicker{font-size:13px;font-weight:600;color:var(--soft);margin:0 0 2px}
+.card h2{font:400 clamp(26px,5vw,40px)/1.05 Bungee,system-ui;margin:0 36px 4px 0;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.note{background:var(--note);color:var(--noteink);border-radius:12px;padding:12px 14px 12px 14px;margin:0 0 18px;font-size:15px;line-height:1.5;border:1.5px dashed #c99a1a}
+.note b.tag{display:inline-block;background:var(--noteink);color:var(--note);font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.note p{margin:4px 0}
+.vo{border-left:5px solid var(--gold);padding-left:clamp(12px,2.5vw,18px)}
+.vo .tag{font-size:12px;font-weight:800;color:#fff;background:var(--felt);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+.vo p{font-size:clamp(19px,2.6vw,23px);line-height:1.5;margin:0 0 .7em;font-weight:400}
+.vo p.stage{font-size:15px;color:var(--soft);font-style:italic}
+.reveal{display:block;margin-top:.3em;font:400 clamp(28px,6vw,44px)/1.1 Bungee,system-ui;color:var(--red)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--gold);background:#fff3cf;border-radius:4px 4px 0 0;padding:0 .2em;outline:none}
+.blank:focus{background:#ffe39a}
+.pick{margin:20px 0 8px}
+.pick .q{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--felt);background:#fff;color:var(--felt);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--felt);color:#fff}
+.chips button:focus-visible,.nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt{margin-top:14px}
+.opt[hidden]{display:none}
+.cover{display:flex;flex-direction:column;text-align:center;background:linear-gradient(160deg,#fffaf0,#f3e7c8)}
+.cover>*{flex-shrink:0}
+.cover h2{margin:0 0 10px;font-size:clamp(32px,7vw,56px);color:var(--felt)}
+.cover .chip{display:inline-block;margin:6px auto 18px;background:var(--felt);color:var(--gold);font-weight:800;border-radius:999px;padding:6px 16px}
+.legend{display:grid;gap:10px;text-align:left;max-width:460px;margin:8px auto 0;font-size:15px}
+.legend div{border-radius:10px;padding:10px 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:18px}
+.toc button{font:600 14px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid #cdbb8f;background:#fff;color:var(--ink);cursor:pointer}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px max(4vw,12px) max(12px,env(safe-area-inset-bottom))}
+.nav button{font:800 16px Inter,sans-serif;min-height:48px;min-width:96px;border-radius:14px;border:0;background:var(--gold);color:#2a1d00;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots i{width:9px;height:9px;border-radius:50%;background:#5f8f7b;display:block}
+.dots i.on{background:var(--gold);transform:scale(1.3)}
+@media (prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}.dots i{transition:transform .2s,background .2s}}
+@media (max-width:600px){.nav button{min-width:76px}.dots i{width:7px;height:7px}}
+</style>
+</head>
+<body>
+<header><h1>Closing Ceremony 2026</h1><span class="count" id="count">1 / 1</span></header>
+<main class="deck" id="deck" aria-label="Ceremony cards"></main>
+<nav class="nav"><button id="prev" type="button">Prev</button><div class="dots" id="dots"></div><button id="next" type="button">Next</button></nav>
+<script>
+{
+const S = [
+{id:'opening',k:'Part 1',t:'Opening',sub:'Set the tone. Slow down, let the laughs land.',
+ notes:['Wait for the room to settle before you start.'],
+ vo:['Ladies and gentlemen, degenerates and donators: welcome to the 2026 Closing Ceremony.','Fourteen games. Hundreds of rebuys. Countless "I had you beat on the flop."','Tonight we honour the true legends of this table. Not the ones who won. The ones who *suffered*.']},
+
+{id:'early-bird',k:'Award 1 of 6',t:'Early Bird',sub:'First one out the door',
+ notes:['Winner: Luciano. 3 first-outs (30 January, 9 March, 21 November). Andre and you have 2 each.','If Andre or you went out first tonight, it is a tie: pick "Shared" below.'],
+ vo:['Our first award goes to a player with a very special talent: getting out of here as fast as possible.','Three times this year, they were the very first person to bust. Before the snacks were open. Before the music was on. Before most of us had even looked at our cards.','Now, some people say it\'s bad luck. Some say it\'s bad play.','I have a different theory.','This player always arrives with a bottle of fourteen-year-old whiskey…','…and I don\'t think they can bear to wait another hour to open it.','Fourteen years in a barrel? Fine. Forty minutes at a poker table? Absolutely not.'],
+ pick:{q:'Did anyone tie Luciano tonight?',opts:[
+  {l:'Luciano alone',vo:['Your 2026 Early Bird…'],r:'LUCIANO!'},
+  {l:'Shared',vo:['Your 2026 Early Bird is… not alone. This year, one more player decided Luciano shouldn\'t drink alone.','Our joint Early Birds…'],r:'LUCIANO and _!'}]}},
+
+{id:'bubble-boy',k:'Award 2 of 6',t:'Bubble Boy',sub:'Most 3rd places, so close to the money',
+ notes:['Winner: Graham. 3 third places (30 January Major, 4 September Major, 18 September). Roberto has 2.','Only a tie if Roberto finished exactly 3rd tonight.'],
+ vo:['This next award is for the player who can *smell* the prize money, but never quite gets to touch it.','Last year, this player finished second three times. Joint most of anyone. Always the bridesmaid.','So this year they said: "Enough. I\'m going to change everything."','And they did. They went from second… to *third*.','Three times this year, they made it to the last three and watched someone else get paid.','Two of those were on Major nights, worth double points, with the biggest pots of the year right in front of them.','It\'s not a losing streak. It\'s a lifestyle.'],
+ pick:{q:'Did Roberto finish 3rd tonight?',opts:[
+  {l:'No: Graham alone',vo:['Your 2026 Bubble Boy…'],r:'GRAHAM!'},
+  {l:'Yes: shared',vo:['Your 2026 Bubble Boy… and Graham, you\'re not alone anymore. Roberto has joined the bubble.','Our joint Bubble Boys…'],r:'GRAHAM and ROBERTO!'}]}},
+
+{id:'fixture',k:'Award 3 of 6',t:'Permanent Fixture',sub:'Most games played (host doesn\'t count)',
+ notes:['Winner: Elton, locked. 12 games before tonight, so 13 if he played. James can only reach 11.','Your games don\'t count: you\'re the host.'],
+ vo:['This award is for loyalty. Dedication. A complete lack of anything better to do on a Friday night.','This player turned up to more of our games than anyone else.','And here\'s what\'s interesting about their record: when they win, they win big. When they lose, they lose spectacularly. And there\'s always one thing that decides which version of them turns up.','Take the night of the 9th of March. Nine players. Out of nine, they finished eighth. Second one out the door.','And who was first out that night? Our whiskey supplier, Luciano.','So the two of them were out within minutes of each other, and I\'m told they went straight off to deal with the bottle together.','Coincidence? I don\'t think so.','Or the Dry January Finishers Cup, back in January. A whole tournament built around *not drinking*. They finished seventh.','The pattern is clear. With whiskey: champion. Without whiskey: a very generous donation to the pot.','Somebody please get this player a glass.','Your Permanent Fixture…'],r:'ELTON!'},
+
+{id:'phoenix',k:'Award 4 of 6',t:'The Phoenix',sub:'Most rebuys',
+ notes:['Before tonight: Rafa 26, Elton 22, Andre 20, Luciano 18, Nick 16.','Check the Titles tab, type the rebuy count and money into the gold boxes, then tap the winner.'],
+ vo:['This award is for the player who dies the most and refuses to stay dead.','Busted? Rebuy. Busted again? Rebuy. Bank calling? Rebuy.','This year, they rebought _ times. That\'s about _ pounds of pure, beautiful optimism.'],
+ pick:{q:'Who won The Phoenix?',opts:[
+  {l:'Rafa',vo:['The worst night was the 9th of October. Five rebuys. Thirty pounds in. And still the very first person out.','This person isn\'t a poker player. They\'re a sponsor.','And yes, as your host, I can confirm I paid for some of tonight\'s prize pot. Please clap.','Rising from the ashes, again and again and again… your Phoenix…'],r:'RAFA!',after:'(That\'s me. I\'m not proud.)'},
+  {l:'Elton',vo:['Twice this year they rebought four times in one night, and both times they still crawled back to finish second.','Imagine what they could do with a whiskey in their hand.','Rising from the ashes, again and again… your Phoenix…'],r:'ELTON!'},
+  {l:'Andre',vo:['On the 27th of March, four rebuys, and still the first one out. Most people would give up. Not this player. They just reached for the wallet again.','Rising from the ashes, again and again… your Phoenix…'],r:'ANDRE!'}]}},
+
+{id:'killer',k:'Award 5 of 6',t:'The Killer',sub:'Most knockouts',
+ notes:['Before tonight: Elton 37, Rafa 31, James 19. Only Elton or you can win it.','Type the knockout count into both gold boxes (same number), then tap the winner.'],
+ vo:['Every year, one player at this table becomes the thing your mum warned you about.','They don\'t play poker. They hunt.','This year they knocked out _ players. That\'s _ grown adults sent home early to explain where the money went.'],
+ pick:{q:'Who won The Killer?',opts:[
+  {l:'Elton',vo:['On the 27th of March, this player knocked out *ten* people in a single night, and won the whole thing.','I asked what was in the glass that night. You already know the answer.','Whiskey in hand, chips in the middle, everyone else in a taxi.','Your 2026 Killer…'],r:'ELTON!'},
+  {l:'Rafa',vo:['Twice this year, they knocked out six people in a single night. And they hosted every game, which means they did it at home, in front of witnesses, while serving the snacks.','Your 2026 Killer…'],r:'RAFA!',after:'(Sorry, everyone. It\'s nothing personal. Well, it is a bit.)'}]}},
+
+{id:'musk',k:'Award 6 of 6',t:'Elon Musk',sub:'Biggest profit of the year. Finish the awards on this one.',
+ notes:['Before tonight: Jacques +£140, Lachy +£129, Rafa +£85, Matt +£40, Elton +£29. Bobby (+£55) didn\'t play.','A Major winner takes about £230, so tonight\'s winner may jump to the top. Type the profit into both gold boxes, then tap the winner.'],
+ vo:['And now, the big one. Forget the trophy. Forget the points. This one is about *money*.','This year, most of us have paid for this person\'s holidays.','They finished the season _ pounds up. That\'s _ pounds that used to belong to the rest of us.'],
+ pick:{q:'Who won Elon Musk?',opts:[
+  {l:'Jacques',vo:['Back in May, at the Equinox All-In, they walked away with two hundred and thirty pounds in one night. And they\'ve been quietly protecting it ever since, like a dragon sitting on its gold.','Please stand for our billionaire, our rocket enthusiast, our tax-free entrepreneur…','Your Elon Musk of 2026…'],r:'JACQUES!'},
+  {l:'Lachy',vo:['Last year, this player finished third in the championship, while turning up less often than the two players above them. Quality over quantity.','This year they\'ve proved it again. They took the single biggest prize of the season, two hundred and forty-four pounds, at the Dry January Finishers Cup. While everyone else was off the booze, they were off with our money.','Please stand for our billionaire, our rocket enthusiast, our tax-free entrepreneur…','Your Elon Musk of 2026…'],r:'LACHY!'},
+  {l:'Rafa',vo:['They host every game. They serve the snacks. They run the app. And, it turns out, they also take everyone\'s money.','Please stand for our billionaire, our rocket enthusiast, our landlord…','Your Elon Musk of 2026…'],r:'RAFA!'},
+  {l:'Elton',vo:['Let\'s be honest, we all know what this is. Someone finally kept the whiskey flowing all night.','Please stand for our billionaire, our rocket enthusiast, our single-malt investor…','Your Elon Musk of 2026…'],r:'ELTON!'},
+  {l:'Someone else',vo:['Nobody saw this coming. Not the bookies, not the app, not even them.','Please stand for our billionaire, our rocket enthusiast, our tax-free entrepreneur…','Your Elon Musk of 2026…'],r:'_!'}]}},
+
+{id:'tie-break',k:'Only if needed',t:'Championship tie-break',sub:'Skip this card unless two players finished level on points.',
+ notes:['Rule: most wins takes the title, then most 2nds.','The tie that can happen: Elton wins tonight and Rafa finishes exactly 3rd, both on 87. Elton then has 4 wins to Rafa\'s 3, so Elton is champion.'],
+ vo:['Fifteen games. Hundreds of hands. And after all that… a dead heat on points.','So we go to the tie-break, the one we agreed before tonight\'s first card was dealt: most wins takes it.','And with more wins this season, your 2026 champion is…'],r:'_!'},
+
+{id:'home-advantage',k:'Only if Rafa is champion',t:'Home advantage',sub:'Skip this card if Elton takes the title.',
+ notes:['You played every game: 17 attendance points (Majors count double). Elton played 12 before tonight: 15. So it\'s worth about 2 points and doesn\'t change who finished where.'],
+ vo:['Now, before anyone says it: yes, I know.','The champion hosts every single game. Never misses a night. Collects an attendance point every time just for opening the front door.','Is that an unfair home advantage?','I checked the maths. It\'s worth about two points. So no, I didn\'t win this because of the attendance.','I won it because I was here, every week, losing your money and then winning it back.','But I\'ll take the home advantage anyway. Thanks for coming to my house.']},
+
+{id:'commentators',k:'New for 2027',t:'Curupira\'s Commentators',sub:'The Telegram group for regulars',
+ notes:['Bar: 7 nights out of 15 (half, rounded down).','Already in: Rafa 14, Elton 12, James 10, Andre 9, Luciano 8, Lachy 7, Malzo 7, Roberto 7.','Craig and Nick (6 each) get in if they played tonight. Read the names slowly, one at a time.'],
+ vo:['Before we go, one more thing. Something new for 2027.','This year you\'ve had a narrator telling the story of every night. Next year, some of you get to help write it.','We\'re opening a private Telegram group: Curupira\'s Commentators. Live table talk, trash talk, bad-beat stories. The best of it goes straight into the story of the night.','But not everyone gets in. This is a members\' club, and the membership fee is *showing up*.','If you played at least half of this season\'s nights, that\'s seven of them, you\'re in. If you didn\'t… well, you can read about it like everyone else.','So, the founding members of Curupira\'s Commentators are…','Rafa. Elton. James. Andre. Luciano. Lachy. Malzo. Roberto.'],
+ pick:{q:'Did Craig or Nick play tonight?',opts:[
+  {l:'Neither',vo:['Everyone else: the 2027 season starts in January. The door\'s open. Just turn up.']},
+  {l:'Craig',vo:['…and getting in by the skin of his teeth, thanks to tonight… Craig!','Everyone else: the 2027 season starts in January. The door\'s open. Just turn up.']},
+  {l:'Nick',vo:['…and getting in by the skin of his teeth, thanks to tonight… Nick!','Everyone else: the 2027 season starts in January. The door\'s open. Just turn up.']},
+  {l:'Both',vo:['…and getting in by the skin of their teeth, thanks to tonight… Craig and Nick!','Everyone else: the 2027 season starts in January. The door\'s open. Just turn up.']}]}},
+
+{id:'bigger-nights',k:'New for 2027',t:'Bigger nights, bigger points',sub:'The new points rule',
+ notes:['Regular games with more than 6 players: 1st, 2nd and 3rd each get +1 for every 2 players above 6, up to +4.','8 players +1, 10 players +2, 12 players +3, 14 or more +4. Majors don\'t get it; they\'re already double.','Best regular-night win: 15 points. A Major win: 22.'],
+ vo:['One more change for next year. Some of you have noticed that winning a six-handed game on a quiet Friday is worth exactly the same as surviving a fourteen-player bloodbath.','Not any more.','From 2027, the bigger the night, the bigger the prize. For every two extra players above six, first, second and third each get an extra point, up to four extra points.','So a full house is worth fighting for. And the best way to make every night a big night?','Bring a mate. Turn up. Fill the table.','The Majors stay exactly as they are: double points, and still the best shot for anyone who can\'t make every Friday.']},
+
+{id:'closing',k:'Last card',t:'Closing',sub:'Raise a glass.',
+ notes:['Pause after the last line and lift your glass.'],
+ vo:['That\'s the season, folks. Thank you for the chips, the chats, the bad beats and the worse bluffs.','Elton, the whiskey\'s on Luciano. Luciano, try to stay until the second hand.','Same table, same chairs, new year. Get your rebuys ready.']}
+];
+
+const suits = ['♠','♥','♦','♣'];
+const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let bi = 0;
+const line = t => esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/_/g,()=>`<span class="blank" contenteditable="true" spellcheck="false" data-b="${bi++}" aria-label="Fill in"></span>`);
+const vo = (arr,r,after) => arr.map(t=>`<p>${line(t)}</p>`).join('') + (r?`<span class="reveal">${line(r)}</span>`:'') + (after?`<p class="stage">${esc(after)}</p>`:'');
+
+const cover = `<section class="slot" id="start"><article class="card cover" data-suit="♠">
+  <h2>Closing Ceremony</h2><span class="chip">The Grand Finale · 4 December 2026</span>
+  <div class="legend">
+    <div class="note"><b class="tag">FOR YOU ONLY</b><p>Yellow slips are your notes. Don't read them out.</p></div>
+    <div class="vo" style="background:#fff;border-radius:10px"><span class="tag">READ ALOUD</span><p style="font-size:17px;margin:0">Everything next to the gold line is the voice-over. Names in red come last, so the room doesn't guess early.</p></div>
+    <div style="background:#fff3cf">Gold boxes are blanks: tap and type the number. Where there are buttons, tap tonight's result and only that ending shows.</div>
+  </div>
+  <div class="toc">${S.map((s,i)=>`<button type="button" data-go="${i+1}">${esc(s.t)}</button>`).join('')}</div>
+</article></section>`;
+
+const cards = S.map((s,i)=>{
+  const pick = s.pick ? `<div class="pick"><div class="q">${esc(s.pick.q)}</div><div class="chips" role="group">${s.pick.opts.map((o,j)=>`<button type="button" data-s="${s.id}" data-o="${j}" aria-pressed="false">${esc(o.l)}</button>`).join('')}</div></div>
+    ${s.pick.opts.map((o,j)=>`<div class="opt vo" data-s="${s.id}" data-o="${j}" hidden>${vo(o.vo,o.r,o.after)}</div>`).join('')}` : '';
+  return `<section class="slot" id="${s.id}"><article class="card" data-suit="${suits[i%4]}">
+    <p class="kicker">${esc(s.k)}</p><h2>${esc(s.t)}</h2><p class="sub">${esc(s.sub)}</p>
+    <div class="note"><b class="tag">FOR YOU ONLY · DON'T READ OUT</b>${s.notes.map(n=>`<p>${esc(n)}</p>`).join('')}</div>
+    <div class="vo"><span class="tag">READ ALOUD</span>${vo(s.vo,s.r,s.after)}</div>
+    ${pick}
+  </article></section>`;
+}).join('');
+
+const deck = document.getElementById('deck');
+deck.innerHTML = cover + cards;
+const slots = [...deck.children], N = slots.length;
+const dots = document.getElementById('dots');
+dots.innerHTML = slots.map(()=>'<i></i>').join('');
+const count = document.getElementById('count'), prev = document.getElementById('prev'), next = document.getElementById('next');
+let cur = 0;
+
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const picks = store.get('cc-picks') || {}, blanks = store.get('cc-blanks') || {};
+
+function choose(sid,o){
+  deck.querySelectorAll(`.chips button[data-s="${sid}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o==o)));
+  deck.querySelectorAll(`.opt[data-s="${sid}"]`).forEach(d=>d.hidden = d.dataset.o!=o);
+}
+Object.entries(picks).forEach(([s,o])=>choose(s,o));
+deck.querySelectorAll('.blank').forEach(b=>{ if(blanks[b.dataset.b]) b.textContent = blanks[b.dataset.b]; });
+
+deck.addEventListener('click',e=>{
+  const c = e.target.closest('.chips button');
+  if(c){ choose(c.dataset.s,c.dataset.o); picks[c.dataset.s]=c.dataset.o; store.set('cc-picks',picks); return; }
+  const g = e.target.closest('[data-go]');
+  if(g) go(+g.dataset.go);
+});
+deck.addEventListener('input',e=>{ const b=e.target.closest('.blank'); if(b){ blanks[b.dataset.b]=b.textContent; store.set('cc-blanks',blanks);} });
+deck.addEventListener('keydown',e=>{ if(e.target.closest('.blank') && e.key==='Enter'){ e.preventDefault(); e.target.blur(); } });
+
+function show(i){
+  cur = i; count.textContent = `${i+1} / ${N}`;
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+  prev.disabled = i===0; next.disabled = i===N-1;
+  const id = slots[i].id; if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+}
+function go(i){ i=Math.max(0,Math.min(N-1,i)); deck.scrollTo({left:slots[i].offsetLeft-deck.offsetLeft}); show(i); }
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.target.closest && e.target.closest('.blank')) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); go(cur+1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); go(cur-1); }
+});
+let t; deck.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(()=>{ const i=Math.round(deck.scrollLeft/deck.clientWidth); if(i!==cur) show(i); },80); },{passive:true});
+window.addEventListener('resize',()=>deck.scrollTo({left:slots[cur].offsetLeft-deck.offsetLeft}));
+
+const start = slots.findIndex(s=>'#'+s.id===location.hash);
+requestAnimationFrame(()=>{ if(start>0){ deck.style.scrollBehavior='auto'; go(start); deck.style.scrollBehavior=''; } else show(0); });
+window.addEventListener('hashchange',()=>{ const i=slots.findIndex(s=>'#'+s.id===location.hash); if(i>=0 && i!==cur) go(i); });
+}
+</script>
+</body>
+</html>
