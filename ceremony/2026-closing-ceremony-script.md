@@ -218,6 +218,11 @@ Numbers come from the results sheet after 14 games in 2026, using the same rules
 
 ## Closing
 
+*🔒 Host notes: end on a high. The first Major of 2027 is the Dry January Finishers Cup, Friday 29 January 2027 (double points). Pause after the last line and lift your glass.*
+
 > That's the season, folks. Thank you for the chips, the chats, the bad beats and the worse bluffs.
-> Elton, the whiskey's on Luciano. Luciano, try to stay until the second hand.
-> Same table, same chairs, new year. Get your rebuys ready.
+> Every one of you made this year what it was. Fifteen nights, one table, and a group of friends who keep coming back for more.
+> And the next chapter starts sooner than you think.
+> Friday the 29th of January. The Dry January Finishers Cup is back, and it's a Major, so it's double points from the very first night of 2027.
+> A whole month off the booze, then straight back to the felt. Is there a better way to finish Dry January?
+> Same table, same chairs, new year. See you on the 29th. Cheers, everyone.
