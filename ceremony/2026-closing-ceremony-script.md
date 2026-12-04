@@ -158,29 +158,6 @@ Numbers come from the results sheet after 14 games in 2026, using the same rules
 
 ---
 
-## If the championship is tied: the tie-break
-
-*🔒 Host notes: tie-break rule, announced before the Grand Finale: if two players finish on the same points, **most wins** takes the title (then most 2nds if still level). The app's league table already sorts this way. The tie that can actually happen: Elton wins tonight and Rafa finishes exactly 3rd, so both end on 87 points. Elton would then have 4 wins to Rafa's 3, so Elton is champion. Only read this block if there's a tie at the top.*
-
-> Fifteen games. Hundreds of hands. And after all that… a dead heat on points.
-> So we go to the tie-break, the one we agreed before tonight's first card was dealt: most wins takes it.
-> And with more wins this season, your 2026 champion is… **______!**
-
----
-
-## Bonus: if Rafa wins the championship
-
-*🔒 Host notes: use this if Rafa finishes top of the points table. Rafa played all 14 games, which is 17 attendance points (Majors count double). Elton played 12, which is 15. So the "home advantage" is only worth about 2 points, and it doesn't change who finishes where.*
-
-> Now, before anyone says it: yes, I know.
-> The champion hosts every single game. Never misses a night. Collects an attendance point every time just for opening the front door.
-> Is that an unfair home advantage?
-> I checked the maths. It's worth about two points. So no, I didn't win this because of the attendance.
-> I won it because I was here, every week, losing your money and then winning it back.
-> But I'll take the home advantage anyway. Thanks for coming to my house.
-
----
-
 ## New for 2027: 🎙️ Curupira's Commentators
 
 *🔒 Host notes: this is the new rule the app shows on the Titles tab. Anyone who played at least half the season's nights gets into the Telegram group for 2027. Their live table talk goes into the story the narrator writes.*
@@ -191,7 +168,7 @@ Numbers come from the results sheet after 14 games in 2026, using the same rules
 
 *Check the Curupira's Commentators box on the Titles tab after the game, then fill in the names below. Read them slowly, one at a time, for drama.*
 
-> Before we go, one more thing. Something new for 2027.
+> Before the medals, some news. Something new for 2027.
 > This year you've had a narrator telling the story of every night. Next year, some of you get to help write it.
 > We're opening a private Telegram group: Curupira's Commentators. Live table talk, trash talk, bad-beat stories. The best of it goes straight into the story of the night.
 > But not everyone gets in. This is a members' club, and the membership fee is *showing up*.
@@ -213,6 +190,81 @@ Numbers come from the results sheet after 14 games in 2026, using the same rules
 > So a full house is worth fighting for. And the best way to make every night a big night?
 > Bring a mate. Turn up. Fill the table.
 > The Majors stay exactly as they are: double points, and still the best shot for anyone who can't make every Friday.
+
+---
+
+## 🥉 The podium: bronze medal (3rd place)
+
+*🔒 Host notes: standings before the night: James 44, Graham 42, Malzo 40, Andre 36, Lachy and Jacques 33, Roberto 31, Craig 28, Nick 27. Have the bronze medal in your hand; hand it over on the name, then lead the applause.*
+
+> And now, the moment that actually counts. The podium.
+> Fifteen nights. Every point fought for. And three players who did it better than everyone else.
+> Let's start with third place.
+> Nine players went into tonight with a chance of this medal. Only one walks away with it.
+> Finishing the season on ______ points… the bronze medal goes to…
+
+*If it's James:*
+> Ten nights at this table, a win back in March, and never far from the top all year… **JAMES!**
+
+*If it's Graham:*
+> And for once, third place comes with something you can actually hold. From Bubble Boy to the podium. Graham, this one's yours to keep… **GRAHAM!**
+
+*If it's someone else:*
+> They came from behind, and they took it on the very last night… **______!**
+
+---
+
+## 🥈 The podium: silver medal (2nd place)
+
+*🔒 Host notes: before the night, Rafa 77 and Elton 65, so second place is between the two of you. If it's you, ask someone you trust to read this part and hand you the medal.*
+
+> Second place.
+> This player pushed all season long, and took this championship right down to the final night.
+> Finishing on ______ points, the silver medal goes to…
+
+*If it's Elton:*
+> Last year's champion, a fixture at every table, and the most dangerous man in the room when the whiskey's flowing… **ELTON!**
+
+*If it's Rafa:*
+> Runner-up for the second year running. Hosting every single night, and still right there at the top… **RAFA!**
+
+---
+
+## 🥇 The podium: gold medal and trophy (champion)
+
+*🔒 Host notes: have the trophy and the gold medal ready and hand them over together on the name. If it's you, ask someone to read this part and present the trophy.*
+
+*Tie-break rule, announced before the Grand Finale: if two players finish on the same points, **most wins** takes the title (then most 2nds if still level). The tie that can happen: Elton wins tonight and Rafa finishes exactly 3rd, both on 87. Elton would then have 4 wins to Rafa's 3, so Elton is champion.*
+
+> And finally.
+> Fifteen games. Hundreds of hands. One name goes on the trophy.
+> The gold medal, and the title of 2026 Curupira's Head champion, goes to…
+
+*If it's Rafa:*
+> Runner-up last year. Champion this year. Fifteen nights, every single one of them played, and finishing on ______ points.
+> Your 2026 champion… **RAFA!**
+
+*If it's Elton:*
+> Champion last year. Champion again this year. Back-to-back, finishing on ______ points.
+> Your 2026 champion… **ELTON!**
+
+*If it's a tie on points:*
+> Fifteen games, and after all that… a dead heat on points.
+> So we go to the tie-break, the one we agreed before tonight's first card was dealt: most wins takes it.
+> And with more wins this season, your 2026 champion is… **______!**
+
+---
+
+## Bonus: if Rafa wins the championship
+
+*🔒 Host notes: use this if Rafa finishes top of the points table. Rafa played all 14 games, which is 17 attendance points (Majors count double). Elton played 12, which is 15. So the "home advantage" is only worth about 2 points, and it doesn't change who finishes where.*
+
+> Now, before anyone says it: yes, I know.
+> The champion hosts every single game. Never misses a night. Collects an attendance point every time just for opening the front door.
+> Is that an unfair home advantage?
+> I checked the maths. It's worth about two points. So no, I didn't win this because of the attendance.
+> I won it because I was here, every week, losing your money and then winning it back.
+> But I'll take the home advantage anyway. Thanks for coming to my house.
 
 ---
 
