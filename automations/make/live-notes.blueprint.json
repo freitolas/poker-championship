@@ -1,0 +1,207 @@
+{
+  "_note": "Backup of a Make.com scenario blueprint. Personal IDs are replaced with <PLACEHOLDERS>; the real values live in Make. To restore: in Make, create a new scenario, use \"Import blueprint\", then re-select each connection (and the webhook for Live Notes).",
+  "scenarioId": 8747205,
+  "name": "Curupiras Poker Live Notes (Telegram → Sheet)",
+  "scheduling": {
+    "type": "immediately"
+  },
+  "backedUpFromLastEdit": "2026-12-06T00:02:39.270Z",
+  "blueprint": {
+    "flow": [
+      {
+        "id": 1,
+        "mapper": {},
+        "module": "gateway:CustomWebHook",
+        "version": 1,
+        "metadata": {
+          "designer": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "parameters": {
+          "hook": 4241612,
+          "maxResults": 1
+        }
+      },
+      {
+        "id": 3,
+        "mapper": null,
+        "module": "builtin:BasicRouter",
+        "routes": [
+          {
+            "flow": [
+              {
+                "id": 2,
+                "filter": {
+                  "name": "Text notes only (skip bot commands except /note)",
+                  "conditions": [
+                    [
+                      {
+                        "a": "{{1.message.text}}",
+                        "o": "exist"
+                      },
+                      {
+                        "a": "{{1.message.text}}",
+                        "b": "/",
+                        "o": "text:notstartwith"
+                      }
+                    ],
+                    [
+                      {
+                        "a": "{{1.message.text}}",
+                        "b": "/note",
+                        "o": "text:startwith:ci"
+                      }
+                    ]
+                  ]
+                },
+                "mapper": {
+                  "from": "drive",
+                  "mode": "select",
+                  "values": {
+                    "0": "{{formatDate(addHours(parseDate(1.message.date; \"X\"); -12); \"YYYY-MM-DD\"; \"Europe/London\")}}",
+                    "1": "{{formatDate(parseDate(1.message.date; \"X\"); \"HH:mm\"; \"Europe/London\")}}",
+                    "2": "{{1.message.from.first_name}}",
+                    "3": "{{trim(replace(1.message.text; \"/^\\/note(@\\w+)?\\s*/i\"; emptystring))}}",
+                    "4": "TRUE",
+                    "5": "{{formatDate(parseDate(1.message.date; \"X\"); \"YYYY-MM-DDTHH:mm:ssZ\")}}",
+                    "6": "{{1.message.chat.id}}_{{1.message.message_id}}",
+                    "7": "{{1.message.from.id}}"
+                  },
+                  "sheetId": "LiveNotes",
+                  "spreadsheetId": "/15l1M45bceSDt--f6ZjhDU8WKEwZP9S2h/14ASZK41oj4aDVaKTyb1RZp6xZushab6M/1fZWOlbf95Xqg4AnsEm9ga8x1ENrZ_K_0EEF3sEZGz2Y",
+                  "includesHeaders": true,
+                  "insertDataOption": "INSERT_ROWS",
+                  "useColumnHeaders": false,
+                  "valueInputOption": "USER_ENTERED",
+                  "insertUnformatted": false
+                },
+                "module": "google-sheets:addRow",
+                "version": 2,
+                "metadata": {
+                  "designer": {
+                    "x": 600,
+                    "y": -150
+                  }
+                },
+                "parameters": {
+                  "__IMTCONN__": 4772370
+                }
+              }
+            ]
+          },
+          {
+            "flow": [
+              {
+                "id": 4,
+                "filter": {
+                  "name": "Rafa's reaction on a message",
+                  "conditions": [
+                    [
+                      {
+                        "a": "{{1.message_reaction.message_id}}",
+                        "o": "exist"
+                      },
+                      {
+                        "a": "{{1.message_reaction.user.id}}",
+                        "b": "<RAFA_TELEGRAM_USER_ID>",
+                        "o": "text:equal"
+                      }
+                    ]
+                  ]
+                },
+                "mapper": {
+                  "from": "drive",
+                  "limit": "1",
+                  "filter": [
+                    [
+                      {
+                        "a": "G",
+                        "b": "{{1.message_reaction.chat.id}}_{{1.message_reaction.message_id}}",
+                        "o": "text:equal"
+                      }
+                    ]
+                  ],
+                  "sheetId": "LiveNotes",
+                  "sortOrder": "desc",
+                  "spreadsheetId": "1fZWOlbf95Xqg4AnsEm9ga8x1ENrZ_K_0EEF3sEZGz2Y",
+                  "tableFirstRow": "A1:Z1",
+                  "includesHeaders": true,
+                  "valueRenderOption": "FORMATTED_VALUE",
+                  "dateTimeRenderOption": "FORMATTED_STRING"
+                },
+                "module": "google-sheets:filterRows",
+                "version": 2,
+                "metadata": {
+                  "designer": {
+                    "x": 600,
+                    "y": 150
+                  }
+                },
+                "parameters": {
+                  "__IMTCONN__": 4772370
+                }
+              },
+              {
+                "id": 5,
+                "mapper": {
+                  "cell": "E{{4.`__ROW_NUMBER__`}}",
+                  "value": "{{if(contains(map(1.message_reaction.new_reaction; \"emoji\"); \"👎\"); \"FALSE\"; \"TRUE\")}}",
+                  "select": "map",
+                  "sheetId": "LiveNotes",
+                  "spreadsheetId": "1fZWOlbf95Xqg4AnsEm9ga8x1ENrZ_K_0EEF3sEZGz2Y",
+                  "valueInputOption": "USER_ENTERED"
+                },
+                "module": "google-sheets:updateCell",
+                "version": 2,
+                "metadata": {
+                  "designer": {
+                    "x": 900,
+                    "y": 150
+                  }
+                },
+                "parameters": {
+                  "__IMTCONN__": 4772370
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1,
+        "metadata": {
+          "designer": {
+            "x": 300,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "name": "Curupiras Poker Live Notes (Telegram → Sheet)",
+    "metadata": {
+      "instant": true,
+      "version": 1,
+      "designer": {
+        "orphans": []
+      },
+      "scenario": {
+        "dlq": false,
+        "dataloss": false,
+        "maxErrors": 3,
+        "autoCommit": true,
+        "roundtrips": 1,
+        "sequential": false,
+        "confidential": false,
+        "freshVariables": false,
+        "autoCommitTriggerLast": true
+      }
+    },
+    "scheduling": {
+      "type": "immediately"
+    },
+    "interface": {
+      "input": [],
+      "output": []
+    }
+  }
+}
