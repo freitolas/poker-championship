@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Curupira's Head Poker Championship 2026</title>
+  <title>Curupira's Head Poker Championship</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMCIgZmlsbD0iI0RDMkI3MSIgc3Ryb2tlPSIjMkUwMDNFIiBzdHJva2Utd2lkdGg9IjQiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yNjwvdGV4dD4KPC9zdmc+">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -682,7 +682,8 @@
     <!-- HERO HEADER -->
     <header class="hero-header" role="banner">
       <img class="hero-logo" src="logo.png" alt="Curupira's Head">
-      <div class="hero-subtitle">POKER CHAMPIONSHIP · 2026</div>
+      <div class="hero-subtitle" id="heroSubtitle">POKER CHAMPIONSHIP · 2026</div>
+      <script>document.getElementById('heroSubtitle').textContent = 'POKER CHAMPIONSHIP · ' + new Date().getFullYear();</script>
     </header>
 
     <!-- CRASH RECOVERY BANNER -->
@@ -808,7 +809,7 @@
     <div id="dashboardSection" style="display:none; margin-top:20px;">
       <div class="dashboard-tabs">
         <!-- FIX: event passed explicitly; was relying on unreliable implicit global -->
-        <button class="dashboard-tab active" onclick="switchTab(event,'p2026')">📊 2026 Leaderboard</button>
+        <button class="dashboard-tab active" onclick="switchTab(event,'p2026')">📊 Leaderboard</button>
         <button class="dashboard-tab" onclick="switchTab(event,'titles')">🏆 Titles</button>
         <button class="dashboard-tab" onclick="switchTab(event,'detailed')">📈 Detailed Stats</button>
         <button class="dashboard-tab" onclick="switchTab(event,'alltime')">📅 All-Time</button>
@@ -2819,8 +2820,8 @@
         const toSheetShape = r => r.slice(0, 14).map((v, i) =>
           i === 13 ? (v === true || v === 'TRUE' ? 'TRUE' : 'FALSE') : String(v));
         const tonight = rows.map(toSheetShape);
-        const before  = calculate2026Points(seasonBefore);
-        const after   = calculate2026Points(seasonBefore.concat(tonight));
+        const before  = calculateSeasonPoints(seasonBefore);
+        const after   = calculateSeasonPoints(seasonBefore.concat(tonight));
         const posBefore = {}, ptsBefore = {};
         before.forEach(([n, s], i) => { posBefore[n] = i + 1; ptsBefore[n] = s.points; });
         const gameNo = new Set(seasonBefore.concat(tonight).map(r => r[2])).size;
@@ -2835,7 +2836,10 @@
         const gap = after.length > 1 ? after[0][1].points - after[1][1].points : 0;
         push('STANDINGS',
           `League table after game ${gameNo} of the ${meta.year} season` +
-          `${major ? ' (tonight was a Major, double points)' : ''}: ` +
+          `${major ? ' (tonight was a Major, double points)' : ''}` +
+          (bigNightBonus(meta.totalP, major, meta.year)
+            ? ` (big night: ${meta.totalP} players, so 1st, 2nd and 3rd each got ${bigNightBonus(meta.totalP, major, meta.year)} extra points)`
+            : '') + ': ' +
           lines.join(' | ') +
           (after.length > 1 ? ` | Gap between 1st and 2nd: ${gap} pts.` : ''));
 
@@ -3014,6 +3018,14 @@
     // ══════════════════════════════════════════
     // DASHBOARD
     // ══════════════════════════════════════════
+    let selectedSeason = null;   // e.g. '2027'; null = latest season with games
+    function renderSeasonPicker(years, season) {
+      if (years.length < 2) return '';
+      return `<div style="margin-bottom:8px;">Season: <select onchange="selectedSeason=this.value; loadDashboard();">
+        ${years.slice().reverse().map(y => `<option value="${y}"${y===season?' selected':''}>${y}</option>`).join('')}
+      </select></div>`;
+    }
+
     async function loadDashboard() {
       document.getElementById('dashboardSection').style.display = 'block';
       window.scrollTo(0, document.body.scrollHeight);
@@ -3021,15 +3033,20 @@
         const res     = await gapi.client.sheets.spreadsheets.values.get({ spreadsheetId: SPREADSHEET_ID, range: 'PlayerResults!A2:N' });
         const allRows = res.result.values || [];
         if (!allRows.length) { document.getElementById('p2026Content').innerHTML = "No data found."; return; }
-        const rows2026 = allRows.filter(r => r[0].startsWith('2026'));
+        // Season = the year picked in the dropdown, else the latest year that has
+        // games (so January shows last season until the first game of the new one).
+        const years    = [...new Set(allRows.map(r => String(r[0]).slice(0,4)).filter(y => /^\d{4}$/.test(y)))].sort();
+        const season   = years.includes(selectedSeason) ? selectedSeason : years[years.length - 1];
+        selectedSeason = season;
+        const rows2026 = allRows.filter(r => r[0].startsWith(season));
         const uniq     = new Set(rows2026.map(r => r[2])).size;
-        const stats    = calculate2026Points(rows2026);
+        const stats    = calculateSeasonPoints(rows2026);
         const detail   = calculateDetailedStats(rows2026, uniq);
         const titles   = calculateTitles(calculateDetailedStats(rows2026, uniq, true));
         const allTime  = calculateAllTime(allRows);
 
-        document.getElementById('p2026Content').innerHTML  = render2026Leaderboard(stats);
-        document.getElementById('titlesContent').innerHTML = renderCommentators(detail, uniq) + renderTitles(titles);
+        document.getElementById('p2026Content').innerHTML  = renderSeasonPicker(years, season) + render2026Leaderboard(stats, season);
+        document.getElementById('titlesContent').innerHTML = renderCommentators(detail, uniq, season) + renderTitles(titles);
         window.detailedDataCache = detail;
         document.getElementById('detailedContent').innerHTML = renderDetailedTable(detail);
         document.getElementById('allTimeContent').innerHTML  = renderAllTime(allTime);
@@ -3067,25 +3084,42 @@
       }
     }
 
-    function calculate2026Points(rows) {
+    // ── Bigger nights, bigger points (from the 2027 season) ──────────────
+    // Regular (non-Major) nights with more than 6 players: 1st, 2nd and 3rd
+    // each get +1 point for every 2 players above 6, capped at +4.
+    // 8 players +1, 10 +2, 12 +3, 14 or more +4. Majors don't get it, they're
+    // already double. Seasons before 2027 are scored exactly as they were.
+    const BIG_NIGHT_FROM_YEAR = 2027;
+    function bigNightBonus(field, isMajor, year) {
+      if (isMajor || parseInt(year) < BIG_NIGHT_FROM_YEAR || field <= 6) return 0;
+      return Math.min(4, Math.floor((field - 6) / 2));
+    }
+
+    function calculateSeasonPoints(rows) {
       const tourns = {}, stats = {};
+      // Pass 1: every game's field size, placings, kills and format.
       rows.forEach(r => {
-        const [d,t,tid,name,rankStr,,,,,,, killer,,isMaj] = r;
-        const rank = parseInt(rankStr), mult = isMaj==='TRUE' ? 2 : 1;
-        if (!tourns[tid]) tourns[tid] = { kills:{}, isMajor: isMaj==='TRUE', ranks:{} };
+        const [d,,tid,name,rankStr,,,,,,, killer,,isMaj] = r;
+        const rank = parseInt(rankStr);
+        if (!tourns[tid]) tourns[tid] = { kills:{}, isMajor: isMaj==='TRUE', ranks:{}, year: String(d).slice(0,4) };
         if (rank > 0) tourns[tid].ranks[name] = rank;
         if (killer && killer !== 'N/A' && killer !== 'Split Pot') tourns[tid].kills[killer] = (tourns[tid].kills[killer]||0)+1;
-        if (rank > 0) {
-          if (!stats[name]) stats[name] = { points:0, wins:0, seconds:0, thirds:0, att:0, killerWins:0 };
-          stats[name].att++;
-          stats[name].points += 1*mult;
-          if (rank===1) { stats[name].points += 10*mult; stats[name].wins++; }
-          if (rank===2) { stats[name].points +=  7*mult; stats[name].seconds++; }
-          if (rank===3) { stats[name].points +=  4*mult; stats[name].thirds++; }
-        }
       });
+      // Pass 2: points.
       Object.values(tourns).forEach(t => {
-        const mult = t.isMajor ? 2 : 1;
+        const mult  = t.isMajor ? 2 : 1;
+        const field = Object.keys(t.ranks).length;
+        const bonus = bigNightBonus(field, t.isMajor, t.year);
+        Object.entries(t.ranks).forEach(([name, rank]) => {
+          if (!stats[name]) stats[name] = { points:0, wins:0, seconds:0, thirds:0, att:0, killerWins:0, bigNightPts:0 };
+          const s = stats[name];
+          s.att++;
+          s.points += 1*mult;
+          if (rank===1) { s.points += 10*mult; s.wins++; }
+          if (rank===2) { s.points +=  7*mult; s.seconds++; }
+          if (rank===3) { s.points +=  4*mult; s.thirds++; }
+          if (rank <= 3 && bonus) { s.points += bonus; s.bigNightPts += bonus; }
+        });
         const elig = Object.keys(t.kills)
           .filter(k => t.ranks[k] && t.ranks[k] >= 3)
           .map(k => ({ name:k, count: t.kills[k] }));
@@ -3095,12 +3129,9 @@
           const tied = elig.filter(e => e.count === max);
           // Rule: clear winner only — a single eligible player must have strictly
           // more kills than any other. Ties award nothing for this tournament.
-          if (tied.length === 1) {
-            const w = tied[0];
-            // Killer Bonus is worth 2 points, doubled to 4 on a Major. This has
-            // been the value since the championship started — do not change it
-            // mid-season, past awards were made at this rate.
-            if (stats[w.name]) { stats[w.name].points += 2*mult; stats[w.name].killerWins++; }
+          // Killer Bonus is worth 2 points, doubled to 4 on a Major.
+          if (tied.length === 1 && stats[tied[0].name]) {
+            stats[tied[0].name].points += 2*mult; stats[tied[0].name].killerWins++;
           }
         }
       });
@@ -3233,11 +3264,11 @@
     // "Curupira's Commentators" for next season (the perk: sending live table
     // talk to the Telegram group that the narrator weaves into the story).
     // Threshold rounds down on odd seasons (unlike Shark %, which rounds up).
-    function renderCommentators(detail, seasonGames) {
+    function renderCommentators(detail, seasonGames, season) {
       if (!seasonGames) return '';
       // Half the season's nights, rounded DOWN (15 nights -> 7), per Rafa.
       const need  = Math.max(1, Math.floor(seasonGames * 0.5));
-      const year  = new Date().getFullYear();
+      const year  = parseInt(season) || new Date().getFullYear();
       const esc   = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const inn   = detail.filter(d => d.played >= need).sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
       const near  = detail.filter(d => d.played === need - 1).map(d => esc(d.name));
@@ -3268,11 +3299,13 @@
       </div>`;
     }
 
-    function render2026Leaderboard(data) {
-      return `<h3>2026 Points Leaderboard</h3>
-      <table><thead><tr><th>Rank</th><th>Player</th><th>Points</th><th>1st</th><th>2nd</th><th>3rd</th><th>Att</th><th>Killer Bonus</th></tr></thead><tbody>
-      ${data.map((p,i) => `<tr><td>#${i+1}</td><td><strong>${p[0]}</strong></td><td style="color:#d84315;font-weight:bold;">${p[1].points}</td><td>${p[1].wins}</td><td>${p[1].seconds}</td><td>${p[1].thirds}</td><td>${p[1].att}</td><td>${p[1].killerWins}</td></tr>`).join('')}
-      </tbody></table>`;
+    function render2026Leaderboard(data, season) {
+      const big = parseInt(season) >= BIG_NIGHT_FROM_YEAR;
+      return `<h3>${season} Points Leaderboard</h3>
+      <table><thead><tr><th>Rank</th><th>Player</th><th>Points</th><th>1st</th><th>2nd</th><th>3rd</th><th>Att</th><th>Killer Bonus</th>${big ? '<th title="Extra points for finishing top 3 on a regular night with more than 6 players">Big-night pts</th>' : ''}</tr></thead><tbody>
+      ${data.map((p,i) => `<tr><td>#${i+1}</td><td><strong>${p[0]}</strong></td><td style="color:#d84315;font-weight:bold;">${p[1].points}</td><td>${p[1].wins}</td><td>${p[1].seconds}</td><td>${p[1].thirds}</td><td>${p[1].att}</td><td>${p[1].killerWins}</td>${big ? `<td>${p[1].bigNightPts ? '+' + p[1].bigNightPts : '—'}</td>` : ''}</tr>`).join('')}
+      </tbody></table>
+      <div style="font-size:0.8rem;color:#666;margin-top:6px;">1 point for playing, 10 / 7 / 4 for 1st / 2nd / 3rd, Killer Bonus 2. Majors double everything.${big ? ' Big nights: on a regular night with more than 6 players, 1st, 2nd and 3rd each get +1 for every 2 players above 6 (8 players +1, 10 +2, 12 +3, 14 or more +4).' : ''} Ties: most wins, then most 2nds.</div>`;
     }
 
     function renderAllTime(data) {
