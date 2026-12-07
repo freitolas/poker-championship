@@ -16,7 +16,7 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 | 8 | Who handles customer support? | Open |
 | 9 | Does Curupira's Head move onto PokerHost? | Open |
 | 10 | Restart from the prototype or rebuild from today's app? | Open |
-| 11 | Hosting, database, payments, AI services | Open |
+| 11 | Hosting, database, payments, AI services | Database decided: Neon (7 Dec 2026); the rest open |
 | 12 | Who maintains it? | Open |
 
 ---
@@ -90,3 +90,18 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
 - **Rafa's favourite:** **Poker League Chronicles**.
 - **Before it's final:** check the web addresses (.com, .co.uk, .app) are free and that no one else trades under the name. Nothing gets bought without Rafa's yes.
 - **Until then:** "PokerHost" stays as the working name in the code.
+
+### 11 (part). Database, sign-in and file storage: Neon, in Frankfurt
+
+*Decided 7 December 2026.*
+
+- **Neon** replaces the prototype's Supabase. It covers:
+  - the database (Postgres);
+  - sign-in (Managed Better Auth);
+  - file storage for the story audio (Object Storage);
+  - live updates (Realtime, still in testing at Neon).
+- **Why:** cheaper than Supabase once past the free plan (charged by use, not a flat fee). The free plan doesn't need waking by hand after a week idle. And it costs little to switch, because PokerHost is getting a fresh build anyway.
+- **Region: Frankfurt (`aws-eu-central-1`).** It keeps customer data in the EU, and it's the only European Neon location that has every service, file storage included. London has no file storage yet. **A project's region can't be changed later**, so it must be created in Frankfurt.
+- **Players' phone link:** it refreshes every few seconds, so it doesn't depend on Neon's live updates while those are still in testing.
+- **Cost during the test:** £0 (free plan). Check the prices again before launch.
+- **The prototype's Supabase code** (`lib/supabase/*`, `supabase/`) is not carried forward.
