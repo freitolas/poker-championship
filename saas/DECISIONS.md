@@ -12,12 +12,12 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 | 4 | Players on their own phones? | **Decided** (7 Dec 2026) |
 | 5 | Price, and how AI narration is charged | **Decided** (7 Dec 2026), numbers to confirm before launch |
 | 6 | Name and brand | Brief agreed; favourite: "Poker League Chronicles" (not final) |
-| 7 | Legal (real-money pots, GDPR, VAT) | Open, being discussed |
+| 7 | Legal (real-money pots, GDPR, VAT) | **Decided** (7 Dec 2026) |
 | 8 | Who handles customer support? | **Decided** (7 Dec 2026) |
-| 9 | Does Curupira's Head move onto PokerHost? | **Decided** (7 Dec 2026) |
+| 9 | Does Curupira's Head move onto PokerHost? | **Decided: no, it stays on its own app** (7 Dec 2026, replaces earlier answer) |
 | 10 | Restart from the prototype or rebuild from today's app? | **Decided** (7 Dec 2026) |
 | 11 | Hosting, database, payments, AI services | **Decided** for the test (7 Dec 2026); payments later |
-| 12 | Who maintains it? | Open, being discussed |
+| 12 | Who maintains it? | **Decided** (7 Dec 2026) |
 
 ---
 
@@ -110,15 +110,27 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
   2. Remove the Supabase site and its saved key from the Default cloud environment.
   3. Delete or pause the Supabase project itself, **but only after confirming nothing else uses it.** Deleting it can't be undone.
 
-### 9. Curupira's Head: test it, then move onto it
+### 9. ~~Curupira's Head: test it, then move onto it~~ (Replaced, see below)
 
-*Decided 7 December 2026.*
+*Decided 7 December 2026, replaced later the same day.*
 
 - Curupira's Head is **test league number one**. Once a test night works, the league **moves onto PokerHost and keeps going**. No long period of running both apps side by side.
 - **Until it moves:** the current app on `master` stays live and untouched. It's the safety net for the first real nights.
 - **Before it moves:**
   - import the 2025 and 2026 seasons from the Google Sheet, with past seasons never rescored (2026 must still come out Rafa 99, Elton 67, James 60, Graham 52, Andre 42, Malzo 42);
   - check which of today's features the move would lose. Curupira's Commentators (Telegram) and the bounty-night rules are used in 2027.
+
+### 9 (new). Curupira's Head stays on its own app
+
+*Decided 7 December 2026. Replaces the answer above.*
+
+- **Curupira's Head stays on today's app** (`master`, GitHub Pages) and does **not** move onto PokerHost.
+- **Why (Rafa):** it's more flexible. Rules can change and new ideas can be tried on the home league without any risk of breaking a product that paying customers rely on.
+- **How the two relate:** the home app is the **testing ground**. Ideas are tried there first, and the ones that work are later brought into PokerHost, for example as a new switch or as an update to the "Curupira's Head rules" preset.
+- **What follows:**
+  - there's no need to import the 2025 and 2026 history into PokerHost;
+  - nothing on `master` changes because of PokerHost;
+  - PokerHost needs testers from outside the league (see Testers). Rafa can still run pretend nights on it himself.
 
 ### 10. A fresh build
 
@@ -143,6 +155,8 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
 - **Minimum legal for the test:** testers are told it's a test; a short privacy notice; a line saying the app records money but never handles it.
 
 ### Testers
+
+- **Rafa** runs pretend nights himself first.
 
 - **Brazil:** Rafa may know a league organiser in Brazil. That means building in, from the start:
   - a currency setting (R$ as well as £);
@@ -169,3 +183,43 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
   - **Notify**: a phone or computer notification when a round ends.
 - These become **paid extras in phase 2**, after the test version. They are not in the first build.
 - **Build note:** the links should be set off by the server, not the browser. That avoids the prototype's "blocked by the browser" problem with Philips Hue and keeps each league's links private.
+
+### 7. Legal and the business
+
+*Decided 7 December 2026. This is a checklist to confirm, not legal advice.*
+
+- **Business:** Rafa sells as a **sole trader**, registered with HMRC for Self Assessment.
+- **Payments: Paddle.** It sells on Rafa's behalf, so it handles VAT and sales tax in every country (UK, EU, Brazil). It's cheaper than Lemon Squeezy for this customer base, because:
+  - both charge about 5% plus 50 US cents (roughly 40p) a sale;
+  - Lemon Squeezy is reported to add about 1.5% on non-US cards, which would be nearly all our customers;
+  - Lemon Squeezy's future under Stripe is unclear.
+  Check Paddle's own pricing page when setting it up.
+- **Before the test:**
+  - a short privacy notice;
+  - testers told it's a test;
+  - organisers can read a story before sharing it, and use nicknames.
+- **Before charging anyone:**
+  - terms of service, including that organisers are responsible for following local gambling laws;
+  - a full privacy policy (UK GDPR and Brazil's LGPD), with no tracking tools, so no cookie banner;
+  - the ICO data protection fee (about £50 a year);
+  - a UK trademark search for the final name.
+- **Gambling rules:** check with someone who knows UK gaming law before advertising a "house fee" feature or selling to pubs.
+
+### 12. Maintenance: Claude sessions do the work, Rafa approves
+
+*Decided 7 December 2026.*
+
+- Claude sessions make the changes. Nothing goes live without Rafa's OK, as with today's app. The safety nets:
+  - **automatic scoring tests** on every change, checked against real results;
+  - **Netlify preview links**, so every change is tried before it goes live;
+  - **error and uptime alerts** by email;
+  - **backups:** Neon's restore-to-a-point, plus a weekly copy kept elsewhere;
+  - **monthly spending caps** on ElevenLabs and Gemini;
+  - a **monthly check-up** session for security updates and AI model changes. It reports to Rafa and changes nothing without his yes;
+  - a plain-English **"what to do if it's broken"** page, including a one-click return to the last working version.
+- **Rafa's time:** about 1 to 2 hours a month, plus support.
+- **Later:** a freelance developer on call for emergencies, once there are paying customers.
+
+---
+
+**All 12 questions in `saas/STATUS.md` §7 are now answered.** Next: the build plan, `saas/PLAN.md`, which Rafa approves before any code is written.
