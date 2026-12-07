@@ -105,3 +105,7 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
 - **Players' phone link:** it refreshes every few seconds, so it doesn't depend on Neon's live updates while those are still in testing.
 - **Cost during the test:** £0 (free plan). Check the prices again before launch.
 - **The prototype's Supabase code** (`lib/supabase/*`, `supabase/`) is not carried forward.
+- **Clean up Supabase afterwards** (Rafa's request), once the Neon project works. Three separate steps, each checked with Rafa first:
+  1. Remove the Supabase code and settings from this branch.
+  2. Remove the Supabase site and its saved key from the Default cloud environment.
+  3. Delete or pause the Supabase project itself, **but only after confirming nothing else uses it.** Deleting it can't be undone.
