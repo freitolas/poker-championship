@@ -8,10 +8,10 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 |---|---|---|
 | 1 | Who is the customer? | **Decided** (6 Dec 2026) |
 | 2 | What is being sold? | **Decided** (6 Dec 2026) |
-| 3 | House rules: built in or configurable? | Open, being discussed |
-| 4 | Players on their own phones? | Open, being discussed |
-| 5 | Price, and how AI narration is charged | Open (part agreed under #2) |
-| 6 | Name and brand | Open |
+| 3 | House rules: built in or configurable? | **Decided** (7 Dec 2026) |
+| 4 | Players on their own phones? | **Decided** (7 Dec 2026) |
+| 5 | Price, and how AI narration is charged | Open, being discussed (part agreed under #2) |
+| 6 | Name and brand | Open, being discussed |
 | 7 | Legal (real-money pots, GDPR, VAT) | Open |
 | 8 | Who handles customer support? | Open |
 | 9 | Does Curupira's Head move onto PokerHost? | Open |
@@ -43,3 +43,23 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
 - **Each new league gets its first voiced story free**, as a taster. After that, stories need the paid plan.
 - **Still to settle (under #5):** each voiced story costs real money to make, so the price has to cover it. We also need to decide whether "first one free" counts per league or per account, so people can't create new leagues to keep getting free stories.
 - **Later, as extras:** the Telegram table-talk feature and the closing ceremony.
+
+
+### 3. House rules: a standard set plus simple switches
+
+*Decided 7 December 2026.*
+
+- Every league starts from a **sensible standard set of rules**. There is **no full rule-builder**, which would be expensive to build, confusing to set up and harder to keep free of scoring bugs.
+- **Amounts the organiser can change:** buy-in, rebuy and add-on, house fee, prize split.
+- **On/off switches:** Killer Bonus, Majors double points, bigger-nights bonus, bounty nights, Rounds of Fire, short-stack rebuy.
+- **Points per place** are editable, starting from the Curupira's Head table.
+- **"Curupira's Head rules"** is offered as a ready-made preset (the rules in `docs/RULES.md` on `master`). It doubles as a selling point.
+
+### 4. Players' phones: a view-only live link
+
+*Decided 7 December 2026.*
+
+- Each night gets a **shareable link** that players open on their own phones. It shows the clock, the blinds, who's still in and the league table.
+- Players can **look but not change anything**, and they **don't need an account**. The host's screen stays the only one that controls the game.
+- **Why:** it's free advertising, because every player at every table sees the app and some of them run games of their own. It's also much cheaper to build than player accounts.
+- **Later:** player accounts, for things like a personal stats page.
