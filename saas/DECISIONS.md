@@ -14,9 +14,9 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 | 6 | Name and brand | Brief agreed; favourite: "Poker League Chronicles" (not final) |
 | 7 | Legal (real-money pots, GDPR, VAT) | Open |
 | 8 | Who handles customer support? | Open |
-| 9 | Does Curupira's Head move onto PokerHost? | Open |
-| 10 | Restart from the prototype or rebuild from today's app? | Open |
-| 11 | Hosting, database, payments, AI services | Database decided: Neon (7 Dec 2026); the rest open |
+| 9 | Does Curupira's Head move onto PokerHost? | **Decided** (7 Dec 2026) |
+| 10 | Restart from the prototype or rebuild from today's app? | **Decided** (7 Dec 2026) |
+| 11 | Hosting, database, payments, AI services | **Decided** for the test (7 Dec 2026); payments later |
 | 12 | Who maintains it? | Open |
 
 ---
@@ -109,3 +109,42 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
   1. Remove the Supabase code and settings from this branch.
   2. Remove the Supabase site and its saved key from the Default cloud environment.
   3. Delete or pause the Supabase project itself, **but only after confirming nothing else uses it.** Deleting it can't be undone.
+
+### 9. Curupira's Head: test it, then move onto it
+
+*Decided 7 December 2026.*
+
+- Curupira's Head is **test league number one**. Once a test night works, the league **moves onto PokerHost and keeps going**. No long period of running both apps side by side.
+- **Until it moves:** the current app on `master` stays live and untouched. It's the safety net for the first real nights.
+- **Before it moves:**
+  - import the 2025 and 2026 seasons from the Google Sheet, with past seasons never rescored (2026 must still come out Rafa 99, Elton 67, James 60, Graham 52, Andre 42, Malzo 42);
+  - check which of today's features the move would lose. Curupira's Commentators (Telegram) and the bounty-night rules are used in 2027.
+
+### 10. A fresh build
+
+*Decided 7 December 2026.*
+
+- PokerHost is **built fresh**. The April prototype is a reference: pieces like the timer screen and the blind structures are reused only where they hold up.
+- **The rules come from `docs/RULES.md` on `master`**, not the April code, and are checked against the real 2026 results.
+
+### 11. Services for the test
+
+*Decided 7 December 2026.*
+
+| Job | Service | Cost during the test |
+|---|---|---|
+| Hosting | Netlify (Rafa's existing account) | £0 |
+| Database, sign-in, files | Neon, Frankfurt (see above) | £0 |
+| Story voice | ElevenLabs (already used for the narrator) | a few pounds, probably within the existing plan |
+| Story text | Gemini (already used through Make) | pennies |
+| Payments | none yet; testers use it free | £0 |
+| Web address | none yet; a free `.netlify.app` address | £0 |
+
+- **Minimum legal for the test:** testers are told it's a test; a short privacy notice; a line saying the app records money but never handles it.
+
+### Testers
+
+- **Brazil:** Rafa may know a league organiser in Brazil. That means building in, from the start:
+  - a currency setting (R$ as well as £);
+  - stories in the league's own language;
+  - care with Brazil's data protection law (LGPD).
