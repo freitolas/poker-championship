@@ -10,8 +10,8 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 | 2 | What is being sold? | **Decided** (6 Dec 2026) |
 | 3 | House rules: built in or configurable? | **Decided** (7 Dec 2026) |
 | 4 | Players on their own phones? | **Decided** (7 Dec 2026) |
-| 5 | Price, and how AI narration is charged | Open, being discussed (part agreed under #2) |
-| 6 | Name and brand | Open, being discussed |
+| 5 | Price, and how AI narration is charged | **Decided** (7 Dec 2026), numbers to confirm before launch |
+| 6 | Name and brand | Brief agreed; favourite: "Poker League Chronicles" (not final) |
 | 7 | Legal (real-money pots, GDPR, VAT) | Open |
 | 8 | Who handles customer support? | Open |
 | 9 | Does Curupira's Head move onto PokerHost? | Open |
@@ -63,3 +63,30 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
 - Players can **look but not change anything**, and they **don't need an account**. The host's screen stays the only one that controls the game.
 - **Why:** it's free advertising, because every player at every table sees the app and some of them run games of their own. It's also much cheaper to build than player accounts.
 - **Later:** player accounts, for things like a personal stats page.
+
+### 5. Price: Free and a League plan, yearly first
+
+*Decided 7 December 2026. The numbers are starting points, to be confirmed before launch.*
+
+| | Free | League plan |
+|---|---|---|
+| Price | £0 | about £5 a month or **£39 a year** (the main offer) |
+| Timer and live player link | Yes | Yes |
+| League table for the current season | Yes | Yes |
+| Voiced story | First one only (per league; see #2) | One per game night |
+| Past seasons, titles, stats | No | Yes |
+
+- **Why lower than the prototype's £9 a month:** the person paying is a friend running a league, not a business. £39 a year shared across about 12 players is about £3 each.
+- **Cost per league (rough estimate):** a voiced story of about 2 minutes costs roughly 20p to 50p. About 15 nights a year comes to roughly £3 to £8, so the plan covers it.
+- **Before launch:** check the real voice-service prices, and ask a few league organisers what they'd pay.
+- **Later, maybe:** extra re-tellings of a night as a paid add-on.
+
+### 6. Name: says "league + story"; working favourite "Poker League Chronicles"
+
+*Brief agreed 7 December 2026. The name is not final.*
+
+- **The brief:** a name that says "league + story". Not the generic "PokerHost", and not "Curupira", which is hard for UK customers to spell, say or search for.
+- **The story behind it:** Curupira's Head is the founding league in the marketing ("built for a real pub league").
+- **Rafa's favourite:** **Poker League Chronicles**.
+- **Before it's final:** check the web addresses (.com, .co.uk, .app) are free and that no one else trades under the name. Nothing gets bought without Rafa's yes.
+- **Until then:** "PokerHost" stays as the working name in the code.
