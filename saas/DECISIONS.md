@@ -12,12 +12,12 @@ Each entry says what was decided, why, and when. If a decision changes later, do
 | 4 | Players on their own phones? | **Decided** (7 Dec 2026) |
 | 5 | Price, and how AI narration is charged | **Decided** (7 Dec 2026), numbers to confirm before launch |
 | 6 | Name and brand | Brief agreed; favourite: "Poker League Chronicles" (not final) |
-| 7 | Legal (real-money pots, GDPR, VAT) | Open |
-| 8 | Who handles customer support? | Open |
+| 7 | Legal (real-money pots, GDPR, VAT) | Open, being discussed |
+| 8 | Who handles customer support? | **Decided** (7 Dec 2026) |
 | 9 | Does Curupira's Head move onto PokerHost? | **Decided** (7 Dec 2026) |
 | 10 | Restart from the prototype or rebuild from today's app? | **Decided** (7 Dec 2026) |
 | 11 | Hosting, database, payments, AI services | **Decided** for the test (7 Dec 2026); payments later |
-| 12 | Who maintains it? | Open |
+| 12 | Who maintains it? | Open, being discussed |
 
 ---
 
@@ -148,3 +148,24 @@ PokerHost is for **organisers of a regular poker league**: a group of roughly 8 
   - a currency setting (R$ as well as £);
   - stories in the league's own language;
   - care with Brazil's data protection law (LGPD).
+- **Language:** the Brazil group is happy with the app's buttons and menus **in English**. Only the stories need to be in their language, so translating the app can wait.
+
+### 8. Customer support: Rafa, with a bot doing the first sort
+
+*Decided 7 December 2026.*
+
+- **Rafa answers customers.** A bot does the first sort:
+  - answers common questions from a help page;
+  - collects bug reports with the details needed (league, night, what happened, screenshot);
+  - passes anything else to Rafa.
+- **Needed for this:** a short help page (questions and answers) written alongside the build. The bot comes after the test, once we know which questions people actually ask.
+
+### Paid extras, phase 2: smart home and phone alerts
+
+*Agreed 7 December 2026.*
+
+- Today's app already has:
+  - **Smart Home**: IFTTT links that set off lights and sounds on knockouts, round ends, breaks and the winner;
+  - **Notify**: a phone or computer notification when a round ends.
+- These become **paid extras in phase 2**, after the test version. They are not in the first build.
+- **Build note:** the links should be set off by the server, not the browser. That avoids the prototype's "blocked by the browser" problem with Philips Hue and keeps each league's links private.
